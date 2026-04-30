@@ -40,7 +40,7 @@ An object containing the following attributes:
 ```python
 data = remote_work_data()
 data['salary'] = np.log(data['salary'])
-results = ols(formula = "salary ~ wfh_wham + C(soc_2021_2) + C(employment_type_name)", data = data)
+results = ols(formula = "salary ~ wfh_rwo + C(soc_2021_2) + C(employment_type_name)", data = data)
 results.summary()
 ```
 
@@ -88,7 +88,7 @@ Object containing bias-corrected coefficient estimates (`.coef`), adjusted varia
 ```python
 data = remote_work_data()
 data['salary'] = np.log(data['salary'])
-results = ols_bca(formula = "salary ~ wfh_wham + C(soc_2021_2) + C(employment_type_name)", data = data, fpr = 0.009, m = 1000)
+results = ols_bca(formula = "salary ~ wfh_rwo + C(soc_2021_2) + C(employment_type_name)", data = data, fpr = 0.009, m = 1000)
 results.summary()
 ```
 
@@ -136,7 +136,7 @@ Object containing bias-corrected coefficient estimates (`.coef`), adjusted varia
 ```python
 data = remote_work_data()
 data['salary'] = np.log(data['salary'])
-results = ols_bcm(formula = "salary ~ wfh_wham + C(soc_2021_2) + C(employment_type_name)", data = data, fpr = 0.009, m = 1000)
+results = ols_bcm(formula = "salary ~ wfh_rwo + C(soc_2021_2) + C(employment_type_name)", data = data, fpr = 0.009, m = 1000)
 results.summary()
 ```
 
@@ -184,7 +184,7 @@ Object containing estimated regression coefficients (`.coef`), variance-covarian
 ```python
 data = remote_work_data()
 data['salary'] = np.log(data['salary'])
-results = one_step(formula = "salary ~ wfh_wham + C(soc_2021_2) + C(employment_type_name)", data = data)
+results = one_step(formula = "salary ~ wfh_rwo + C(soc_2021_2) + C(employment_type_name)", data = data)
 results.summary()
 ```
 
@@ -238,7 +238,7 @@ Object containing estimated regression coefficients (`.coef`), variance-covarian
 ```python
 data = remote_work_data()
 data['salary'] = np.log(data['salary'])
-results = one_step_gaussian_mixture(formula = "salary ~ wfh_wham + C(soc_2021_2) + C(employment_type_name)", data = data)
+results = one_step_gaussian_mixture(formula = "salary ~ wfh_rwo + C(soc_2021_2) + C(employment_type_name)", data = data)
 results.summary()
 ```
 

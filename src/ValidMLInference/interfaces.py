@@ -542,7 +542,7 @@ def remote_work_data() -> pd.DataFrame:
 
 def topic_model_data() -> Dict[str, Any]:
     data_path = resources.files("ValidMLInference") / "data" / "topic_model_data.npz"
-    
+
     with resources.as_file(data_path) as file_path:
         with np.load(file_path) as data:
             return {
@@ -555,3 +555,10 @@ def topic_model_data() -> Dict[str, Any]:
                 'beta_est_samp': data['beta_est_samp'],
                 'lda_data': data['lda_data']
             }
+
+def fed_sentiment_data() -> Dict[str, Any]:
+    data_dir = resources.files("ValidMLInference") / "data"
+    meetings = pd.read_csv(data_dir / "fed_sentiment_meetings.csv")
+    B = np.loadtxt(data_dir / "fed_sentiment_B.csv", delimiter=",")
+    kappa = float(np.loadtxt(data_dir / "fed_sentiment_kappa.csv", delimiter=","))
+    return {"meetings": meetings, "B": B, "kappa": kappa}
